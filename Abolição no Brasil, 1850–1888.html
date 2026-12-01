@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abolição no Brasil, 1850–1888</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: serious, respectful, clear; history class for teenagers, centred on people who fought for freedom.
+IDEA: an abolitionist broadside of the 1880s, slab type on a bold printed band, with a ruler of years.
+PICTURE: a proportional ruler 1850–1888 showing the slow start and the rush of the 1880s, then the milestone cards.
+COLOUR and TYPE: broadside yellow band, black ink, signal red for markers; Zilla Slab headings, Source Sans 3 body. Night: charcoal with the same yellow.
+LAYOUT: yellow band with title and ruler; milestone strip + open card; quiz; sources. Stacks on phones.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141310);--ink:light-dark(#161512,#efece4);--muted:light-dark(#4f4b42,#b9b3a5);
+  --band:light-dark(#f2c14e,#2a2414);--bandInk:light-dark(#161512,#f6e7b8);--line:light-dark(#d9d3c4,#3a3628);
+  --red:light-dark(#b3261e,#ff7a6e);--panel:light-dark(#fbf9f4,#1d1b16);--yellow:#f2c14e;
+  --ok:light-dark(#0e5e37,#7ee0a8);--okbg:light-dark(#e4f3ea,#11281b);--errbg:light-dark(#fbe8e6,#2c1614);--focus:light-dark(#1d4ed8,#9cc3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,Arial,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(24px,4vw,48px) 0}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:8px}h3{font-size:24px}
+h2:focus,h3:focus{outline:none}
+.top{background:var(--band);color:var(--bandInk)}
+.top p.lead{max-width:62ch;margin:10px 0 0;font-size:18px}
+nav.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+nav.jump a{color:var(--bandInk);font-weight:700;border:2px solid var(--bandInk);border-radius:999px;padding:8px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ruler{position:relative;height:120px;margin-top:26px}
+.ruler .base{position:absolute;left:0;right:0;top:58px;height:4px;background:var(--bandInk)}
+.ruler .tk{position:absolute;top:50px;width:2px;height:20px;background:var(--bandInk)}
+.ruler .ty{position:absolute;top:74px;transform:translateX(-50%);font-weight:700;font-size:14px}
+.ruler .dot{position:absolute;top:47px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--red);border:3px solid var(--band);cursor:pointer;padding:0}
+.ruler .dot[aria-current=true]{outline:3px solid var(--bandInk);outline-offset:2px}
+.ruler .span{position:absolute;top:8px;font-size:14px;font-weight:700;border-bottom:2px dashed var(--bandInk);text-align:center;padding-bottom:2px;white-space:nowrap}
+.ruler .span.hot{border-bottom:3px solid var(--red)}
+@media(max-width:600px){.ruler .span{white-space:normal;line-height:1.15}.ruler .dot{width:14px;height:14px;margin-left:-7px;top:51px;border-width:2px}.ruler .ty.m{display:none}.ruler .span{font-size:12px}}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.strip button{flex:none;scroll-snap-align:start;width:150px;text-align:left;font:inherit;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.strip button b{display:block;font-family:"Zilla Slab",serif;font-size:24px;color:var(--red);line-height:1}
+.strip button span{font-size:15px;line-height:1.3;display:block;margin-top:4px}
+.strip button[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 -5px 0 var(--yellow)}
+.navrow{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:4px 0 14px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.card{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;border-top:6px solid var(--ink);padding-top:18px}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr);gap:8px}}
+.date{font-family:"Zilla Slab",serif;font-weight:700}
+.date .y{display:block;font-size:clamp(56px,9vw,88px);line-height:.9;color:var(--red)}
+.date .d{display:block;font-size:20px;margin-top:6px}
+.card p{margin:8px 0;max-width:68ch}
+.reflect{background:var(--band);color:var(--bandInk);border-radius:12px;padding:14px 16px;margin:14px 0 8px;max-width:72ch}
+.reflect strong{font-family:"Zilla Slab",serif;font-size:19px}
+.reflect p{margin:4px 0 8px}
+textarea{width:100%;min-height:88px;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.src{font-size:15px;color:var(--muted)}
+.src a{color:inherit}
+.quiz{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.olist{list-style:none;margin:16px 0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.olist li{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.olist li.drag{border-color:var(--ink);box-shadow:0 10px 20px rgba(0,0,0,.18);position:relative;z-index:2}
+.olist li.good{border-color:var(--ok);background:var(--okbg)}
+.olist li.bad{border-color:var(--red);background:var(--errbg)}
+.pos{flex:none;width:2em;height:2em;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.grip{flex:none;width:44px;height:44px;border:none;background:transparent;color:var(--muted);cursor:grab;touch-action:none;font-size:22px;border-radius:8px}
+.txt{flex:1}.txt b{display:block}.txt small{color:var(--muted);font-size:15px}
+.txt .yr{color:var(--red);font-weight:700}
+.mv{flex:none;width:44px;height:44px;font:inherit;font-size:18px;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.mark{flex:none;font-weight:700;width:1.4em;text-align:center}
+.fb{max-width:760px;border-radius:12px}
+.fb:not(:empty){padding:12px 16px;margin-top:12px}
+.fb.ok{background:var(--okbg);color:var(--ok);border-left:6px solid var(--ok)}
+.fb.err{background:var(--errbg);border-left:6px solid var(--red)}
+.fb p{margin:4px 0}
+.after{max-width:72ch}
+.sources li{margin:6px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <h1>O caminho até a abolição no Brasil, 1850–1888</h1>
+    <p class="lead">Leis, greves, associações e fugas: a escravidão não terminou num único dia. Abra cada marco para ler o que aconteceu e pensar sobre ele. Depois, teste-se no quiz.</p>
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
+    <nav class="jump" aria-label="Atalhos"><a href="#marcos">Linha do tempo</a><a href="#quiz">Quiz: ordenar acontecimentos</a><a href="#fontes">Fontes</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="band" aria-labelledby="marcos">
+    <div class="wrap">
+      <h2 id="marcos" tabindex="-1">Linha do tempo</h2>
+      <p class="src" style="margin-top:0">Escolha um marco. No teclado, use as setas ← → sobre a lista.</p>
+      <div class="strip" id="strip" role="group" aria-label="Marcos de 1850 a 1888"></div>
+      <div class="navrow">
+        <button type="button" class="btn ghost" id="prev">← Anterior</button>
+        <span id="pos" class="src"></span>
+        <button type="button" class="btn ghost" id="next">Próximo →</button>
+      </div>
+      <article class="card" id="card" aria-live="polite" aria-labelledby="cTitle"></article>
+    </div>
+  </section>
+
+  <section class="band quiz" aria-labelledby="quiz">
+    <div class="wrap">
+      <h2 id="quiz" tabindex="-1">Quiz: coloque em ordem</h2>
+      <p class="after">Ordene os 6 acontecimentos do mais antigo (1) ao mais recente (6). Arraste pela alça ⠿ ou use os botões ↑ e ↓. As datas aparecem depois que você verificar.</p>
+      <ol class="olist" id="olist" aria-label="Acontecimentos para ordenar"></ol>
+      <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px">
+        <button type="button" class="btn" id="check">Verificar ordem</button>
+        <button type="button" class="btn ghost" id="newRound">Nova rodada</button>
+      </div>
+      <div class="fb" id="qfb" aria-live="polite"></div>
+      <p class="sr" id="moveMsg" aria-live="assertive"></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="depois">
+    <div class="wrap after">
+      <h2 id="depois">E depois de 13 de maio?</h2>
+      <p>A Lei Áurea acabou com a escravidão legal, mas não veio acompanhada de terra, trabalho, escola ou qualquer reparação para as pessoas libertadas. Muitas continuaram marginalizadas e expostas ao racismo. Por isso, o 13 de maio é lembrado também como ponto de partida de lutas que continuam até hoje.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="fontes" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="fontes">Fontes</h2>
+      <ul class="sources" id="sources"></ul>
+      <p class="src">Quando as fontes não concordam sobre o dia exato, a página mostra só o mês ou o ano.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const M = [
+  { y:1850, d:"4 de setembro de 1850", t:"Lei Eusébio de Queirós", q:"Lei proíbe a chegada de africanos escravizados ao país.",
+    x:"A Lei nº 581 proibiu o tráfico de africanos escravizados para o Brasil, aprovada sob forte pressão da Inglaterra. A escravidão, porém, continuou: as pessoas já escravizadas seguiram nessa condição, e cresceu a venda de escravizados de uma província para outra, principalmente para as fazendas de café do Sudeste.",
+    r:"Se o tráfico vindo da África acabou, por que a escravidão não terminou junto? O que passou a acontecer com as pessoas já escravizadas no país?",
+    s:["Lei nº 581, de 4/9/1850 (Planalto)","https://www.planalto.gov.br/ccivil_03/leis/lim/lim581.htm"] },
+  { y:1871, d:"28 de setembro de 1871", t:"Lei do Ventre Livre", q:"Filhos de mulheres escravizadas passam a nascer livres.",
+    x:"A Lei nº 2.040 declarou livres os filhos de mulheres escravizadas nascidos a partir daquela data. Mas a criança ficava com o senhor da mãe até os 8 anos; depois, ele podia receber uma indenização do Estado ou usar o trabalho dela até os 21 anos.",
+    r:"Uma criança nascia “livre”, mas a mãe continuava escravizada, e o senhor podia usar o trabalho dela até os 21 anos. Que liberdade era essa?",
+    s:["Lei nº 2.040, de 28/9/1871 (Planalto)","https://www.planalto.gov.br/ccivil_03/leis/lim/LIM2040.htm"] },
+  { y:1880, d:"1880", t:"Sociedade Brasileira contra a Escravidão", q:"Abolicionistas fundam uma sociedade e levam a campanha às ruas.",
+    x:"Joaquim Nabuco, André Rebouças e outros abolicionistas fundam no Rio de Janeiro a Sociedade Brasileira contra a Escravidão. A campanha ganha jornais, conferências e discursos em clubes e praças públicas.",
+    r:"Por que jornais e reuniões públicas eram tão importantes para mudar a opinião das pessoas naquela época? Que meios cumpririam esse papel hoje?",
+    s:["Manifesto da Sociedade Brasileira contra a Escravidão (Biblioteca do Senado)","https://www2.senado.leg.br/bdsf/handle/id/242790"] },
+  { y:1881, d:"janeiro e agosto de 1881", t:"Greve dos jangadeiros em Fortaleza", q:"Trabalhadores do mar se recusam a embarcar pessoas escravizadas.",
+    x:"No porto de Fortaleza, os navios ficavam longe da praia e dependiam das jangadas. Os jangadeiros se recusaram a levar pessoas escravizadas até os navios que as vendiam para o Sul, e o tráfico entre províncias parou ali. Entre as lideranças estão José Luís Napoleão, Preta Tia Simoa e Francisco José do Nascimento, o Dragão do Mar.",
+    r:"Trabalhadores comuns interromperam o comércio de pessoas recusando-se a fazer o próprio trabalho. Por que essa ação coletiva teve tanta força?",
+    s:["Greve dos jangadeiros: série especial (O Povo)","https://mais.opovo.com.br/reportagens-especiais/dragoes-do-ceara/2021/01/27/napoleao--o-outro-dragao-da-liberdade.html"] },
+  { y:1882, d:"24 de agosto de 1882", t:"Morre Luiz Gama", q:"Morre o advogado que libertou centenas de pessoas na Justiça.",
+    x:"Luiz Gama, homem negro que viveu a escravidão, tornou-se rábula (advogado sem diploma) e usou as próprias leis do Império para libertar mais de 500 pessoas nos tribunais. Morreu em São Paulo antes da abolição. Em 2015 a OAB o reconheceu como advogado, e em 2018 uma lei o declarou Patrono da Abolição da Escravidão no Brasil.",
+    r:"Luiz Gama usou as leis do próprio Império para libertar pessoas. Como a lei pode ser, ao mesmo tempo, instrumento de opressão e de libertação?",
+    s:["Trajetória de Luiz Gama (Agência Gov / MDH)","https://agenciagov.ebc.com.br/noticias/202404/silvio-almeida-destaca-trajetoria-de-luiz-gama"] },
+  { y:1883, d:"1883", t:"Confederação Abolicionista", q:"Clubes e associações abolicionistas se unem numa só organização.",
+    x:"Associações abolicionistas do Rio de Janeiro e de Niterói se unem na Confederação Abolicionista, com José do Patrocínio e André Rebouças entre os líderes. Parte do movimento passa a apoiar e esconder pessoas que fugiam da escravidão.",
+    r:"Por que unir vários grupos numa confederação pode fortalecer um movimento social? Que riscos isso também traz?",
+    s:["Manifesto da Confederação Abolicionista, 1883 (Biblioteca do Senado)","https://www2.senado.leg.br/jspui/handle/id/174454"] },
+  { y:1884, d:"25 de março de 1884", t:"Ceará declara o fim da escravidão", q:"Uma província declara extinta a escravidão em seu território.",
+    x:"Depois de mobilizações em várias cidades, o Ceará se torna a primeira província a declarar extinta a escravidão, quatro anos antes da Lei Áurea. O Amazonas faz o mesmo em julho. Historiadores lembram que, mesmo assim, ainda havia pessoas escravizadas no Ceará depois dessa data.",
+    r:"O que a abolição no Ceará mostra sobre o peso das lutas locais? E por que uma data oficial nem sempre corresponde ao que acontece na prática?",
+    s:["Cronologia da exposição “130 anos da abolição” (Senado)","https://www12.senado.leg.br/institucional/biblioteca/exposicoes/130-anos-da-abolicao-da-escravatura-e-as-discussoes-no-senado/downloads/catalogo"] },
+  { y:1885, d:"28 de setembro de 1885", t:"Lei dos Sexagenários", q:"Lei liberta pessoas escravizadas com 60 anos ou mais.",
+    x:"A Lei nº 3.270 (Saraiva-Cotegipe) libertou as pessoas escravizadas com 60 anos ou mais, mas obrigou-as a trabalhar mais três anos para os antigos senhores como “indenização”, ou até completarem 65 anos. Poucas pessoas chegavam a essa idade, e o efeito prático foi pequeno.",
+    r:"Quem a lei realmente beneficiava: as pessoas idosas escravizadas ou os senhores? Use o texto da lei para justificar.",
+    s:["Lei nº 3.270, de 28/9/1885 (Planalto)","https://planalto.gov.br/ccivil_03/leis/lim/LIM3270.htm"] },
+  { y:1887, d:"outubro de 1887", t:"Exército recusa caçar fugitivos", q:"Militares pedem para não serem usados na captura de escravizados.",
+    x:"Com as fugas em massa das fazendas, o Clube Militar, presidido por Deodoro da Fonseca, envia uma petição à princesa Isabel pedindo que o Exército não seja mais usado para capturar pessoas escravizadas fugidas. Sem força para reprimir as fugas, a escravidão se torna insustentável.",
+    r:"Quando quem deveria reprimir as fugas se recusa a fazê-lo, o que acontece com um sistema que depende da força para existir?",
+    s:["O Clube Militar e a Proclamação da República (Revista do IHGRGS)","https://seer.ufrgs.br/index.php/revistaihgrgs/article/download/106925/58221/439482"] },
+  { y:1888, d:"13 de maio de 1888", t:"Lei Áurea", q:"Lei de dois artigos declara extinta a escravidão no país.",
+    x:"A Lei nº 3.353, sancionada pela princesa Isabel, declarou extinta a escravidão no Brasil, sem indenização aos senhores. O Brasil foi o último país das Américas a abolir a escravidão. A lei não previu terra, trabalho nem educação para as pessoas libertadas.",
+    r:"A Lei Áurea acabou com a escravidão legal. O que mais seria necessário para garantir liberdade e igualdade de fato? Que efeitos dessa ausência ainda percebemos hoje?",
+    s:["Lei nº 3.353, de 13/5/1888 (Planalto)","https://planalto.gov.br/ccivil_03/leis/LIM/LIM3353.htm"] }
+];
+
+/* ---------- régua proporcional ---------- */
+const Y0 = 1850, Y1 = 1888, pct = y => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2) + "%";
+let rh = '<div class="base"></div>';
+for (let y = 1850; y <= 1888; y += 5) rh += `<div class="tk" style="left:${pct(y)}"></div><div class="ty${y%10?' m':''}" style="left:${pct(y)}">${y}</div>`;
+rh += `<div class="tk" style="left:100%"></div><div class="ty" style="left:100%">1888</div>`;
+rh += `<div class="span" style="left:${pct(1850)};width:calc(${pct(1871)} - 0%)">21 anos entre as duas primeiras leis</div>`;
+rh += `<div class="span hot" style="left:${pct(1880)};width:calc(${pct(1888)} - ${pct(1880)})">8 marcos em 8 anos</div>`;
+M.forEach((m,i) => rh += `<button type="button" class="dot" data-i="${i}" style="left:${pct(m.y + (m.y===1850?0:.35))}" tabindex="-1" title="${m.y}: ${m.t}"></button>`);
+$("ruler").innerHTML = rh;
+$("ruler").addEventListener("click", e => { const b = e.target.closest(".dot"); if (b) open(+b.dataset.i, false); });
+
+/* ---------- faixa e card ---------- */
+$("strip").innerHTML = M.map((m,i) => `<button type="button" data-i="${i}"><b>${m.y}</b><span>${m.t}</span></button>`).join("");
+const sbtn = [...$("strip").querySelectorAll("button")];
+sbtn.forEach(b => b.addEventListener("click", () => open(+b.dataset.i, false)));
+$("strip").addEventListener("keydown", e => {
+  const i = sbtn.indexOf(document.activeElement); if (i < 0) return;
+  let j = null;
+  if (e.key === "ArrowRight") j = Math.min(M.length-1, i+1);
+  if (e.key === "ArrowLeft") j = Math.max(0, i-1);
+  if (e.key === "Home") j = 0; if (e.key === "End") j = M.length-1;
+  if (j !== null){ e.preventDefault(); open(j, false); sbtn[j].focus(); }
+});
+let cur = 0;
+const notes = (() => { try { return JSON.parse(localStorage.getItem("abolicao-notas") || "{}"); } catch(e){ return {}; } })();
+function open(i){
+  cur = i; const m = M[i];
+  sbtn.forEach((b,k) => b.setAttribute("aria-current", String(k===i)));
+  document.querySelectorAll(".ruler .dot").forEach((b,k) => b.setAttribute("aria-current", String(k===i)));
+  sbtn[i].scrollIntoView({block:"nearest", inline:"nearest"});
+  $("pos").textContent = `Marco ${i+1} de ${M.length}`;
+  $("prev").disabled = i === 0; $("next").disabled = i === M.length-1;
+  $("card").innerHTML = `
+    <div class="date"><span class="y">${m.y}</span><span class="d">${m.d}</span></div>
+    <div>
+      <h3 id="cTitle">${m.t}</h3>
+      <p>${m.x}</p>
+      <div class="reflect"><strong>Para refletir</strong><p>${m.r}</p>
+        <label class="sr" for="note">Sua resposta para a pergunta de reflexão</label>
+        <textarea id="note" placeholder="Escreva sua ideia aqui (fica salva só neste navegador)"></textarea></div>
+      <p class="src">Fonte: <a href="${m.s[1]}" target="_blank" rel="noopener">${m.s[0]}</a></p>
+    </div>`;
+  const ta = $("note"); ta.value = notes[m.y] || "";
+  ta.addEventListener("input", () => { notes[m.y] = ta.value; try { localStorage.setItem("abolicao-notas", JSON.stringify(notes)); } catch(e){} });
+}
+$("prev").addEventListener("click", () => open(Math.max(0, cur-1)));
+$("next").addEventListener("click", () => open(Math.min(M.length-1, cur+1)));
+open(0);
+
+/* ---------- fontes ---------- */
+$("sources").innerHTML = M.map(m => `<li><strong>${m.y}</strong> · <a href="${m.s[1]}" target="_blank" rel="noopener">${m.s[0]}</a></li>`).join("");
+
+/* ---------- quiz ---------- */
+const ol = $("olist");
+let round = [], checked = false;
+function shuffle(a){ for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function newRound(){
+  let pick = shuffle(M.map((_,i)=>i)).slice(0,6);
+  let order;
+  do { order = shuffle(pick.slice()); } while (order.every((v,k,a) => k===0 || M[a[k-1]].y < M[v].y));
+  round = order; checked = false; $("qfb").className = "fb"; $("qfb").innerHTML = ""; renderList();
+}
+function renderList(){
+  ol.innerHTML = round.map((i,k) => { const m = M[i]; return `<li data-i="${i}">
+    <span class="pos" aria-hidden="true">${k+1}</span>
+    <button type="button" class="grip" aria-label="Arrastar ${m.t}" tabindex="-1">⠿</button>
+    <span class="txt"><b>${m.t}</b><small>${m.q}${checked ? ` <span class="yr">· ${m.d}</span>` : ""}</small></span>
+    <span class="mark" aria-hidden="true"></span>
+    <button type="button" class="mv" data-d="-1" aria-label="Mover para cima: ${m.t}" ${k===0?"disabled":""}>↑</button>
+    <button type="button" class="mv" data-d="1" aria-label="Mover para baixo: ${m.t}" ${k===round.length-1?"disabled":""}>↓</button>
+  </li>`; }).join("");
+}
+ol.addEventListener("click", e => {
+  const b = e.target.closest(".mv"); if (!b) return;
+  const li = b.closest("li"), i = +li.dataset.i, k = round.indexOf(i), d = +b.dataset.d, j = k + d;
+  if (j < 0 || j >= round.length) return;
+  [round[k], round[j]] = [round[j], round[k]];
+  clearMarks(); renderList();
+  $("moveMsg").textContent = `${M[i].t}: agora na posição ${j+1} de ${round.length}.`;
+  const nb = ol.querySelector(`li[data-i="${i}"] .mv[data-d="${d}"]`);
+  (nb && !nb.disabled ? nb : ol.querySelector(`li[data-i="${i}"] .mv:not(:disabled)`)).focus();
+});
+function clearMarks(){ if (checked){ checked = false; $("qfb").className = "fb"; $("qfb").innerHTML = ""; } }
+
+/* arrastar com mouse ou toque */
+let drag = null;
+ol.addEventListener("pointerdown", e => {
+  const g = e.target.closest(".grip"); if (!g) return;
+  const li = g.closest("li"); drag = { li, id:e.pointerId };
+  g.setPointerCapture(e.pointerId); li.classList.add("drag"); e.preventDefault();
+});
+ol.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const items = [...ol.children].filter(x => x !== drag.li);
+  const after = items.find(x => { const r = x.getBoundingClientRect(); return e.clientY < r.top + r.height/2; });
+  if (after) { if (drag.li.nextSibling !== after) ol.insertBefore(drag.li, after); }
+  else if (ol.lastElementChild !== drag.li) ol.appendChild(drag.li);
+  if (e.clientY > innerHeight - 40) scrollBy(0, 12); else if (e.clientY < 40) scrollBy(0, -12);
+});
+const endDrag = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.li.classList.remove("drag");
+  round = [...ol.children].map(x => +x.dataset.i);
+  drag = null; clearMarks(); renderList();
+};
+ol.addEventListener("pointerup", endDrag); ol.addEventListener("pointercancel", endDrag);
+
+$("check").addEventListener("click", () => {
+  const right = round.slice().sort((a,b) => M[a].y - M[b].y);
+  checked = true; renderList();
+  let ok = 0;
+  [...ol.children].forEach((li,k) => {
+    const good = round[k] === right[k]; if (good) ok++;
+    li.classList.add(good ? "good" : "bad");
+    li.querySelector(".mark").textContent = good ? "✓" : "✗";
+    li.querySelector(".txt").insertAdjacentHTML("beforeend", `<span class="sr">${good ? "posição correta" : "posição errada; o certo é a posição " + (right.indexOf(round[k])+1)}</span>`);
+  });
+  const fb = $("qfb");
+  if (ok === round.length){
+    fb.className = "fb ok";
+    fb.innerHTML = `<p><strong>✓ Ordem perfeita, 6 de 6!</strong></p><p>Repare no padrão: primeiro vieram leis graduais, que adiavam o fim da escravidão (tráfico em 1850, ventre livre em 1871, sexagenários em 1885). Nos anos 1880, greves, associações, fugas e abolições locais aceleraram tudo até a Lei Áurea.</p>`;
+  } else {
+    fb.className = "fb err";
+    const wrong = round.map((v,k) => v !== right[k] ? `<li>${M[v].t} (${M[v].d}): vai na posição ${right.indexOf(v)+1}</li>` : "").join("");
+    fb.innerHTML = `<p><strong>${ok} de 6 na posição certa.</strong> As datas agora aparecem nos cartões. Dica: as leis vieram em etapas, cada uma ampliando um pouco quem tinha direito à liberdade.</p><ul>${wrong}</ul><p>Mova os acontecimentos e verifique de novo.</p>`;
+  }
+});
+$("newRound").addEventListener("click", newRound);
+newRound();
+}
+</script>
+</body>
+</html>
